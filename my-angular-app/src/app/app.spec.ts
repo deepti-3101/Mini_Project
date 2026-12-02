@@ -21,11 +21,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the landing page on startup', async () => {
+  it('should render the home page on startup', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-landing-page .landing-screen .scene')).not.toBeNull();
+    expect(compiled.querySelector('app-home-page app-landing-page .scene')).not.toBeNull();
+    expect(compiled.querySelector('app-home-page .portrait-scene')).not.toBeNull();
   });
 });
