@@ -22,15 +22,15 @@ const CAMERA_FOLLOW_OFFSET_Y = 3.7 - BALL_RADIUS;
 const CAMERA_FOLLOW_RESPONSE = 4;
 const CAMERA_ENTRY_START_Y = 5;
 const CAMERA_ENTRY_DURATION = 0.9;
-const CAMERA_OFFSET_Y = 0.8;
-const CAMERA_OFFSET_Z = 8.7;
-const CAMERA_FOCUS_Y = 0.5;
+const CAMERA_OFFSET_Y = 0.15;
+const CAMERA_OFFSET_Z = 1.2;
+const CAMERA_FOCUS_Y = 0;
 const MAX_FRAME_DELTA = 0.05;
 const RIPPLE_POOL_SIZE = 4;
 const MAX_RIPPLE_STRENGTH = 1.6;
 const RIPPLE_SURFACE_HEIGHT = 0.006;
 const INITIAL_IMPACT_SPEED = Math.sqrt(2 * INITIAL_GRAVITY * INITIAL_HEIGHT);
-const BALL_FADE_DURATION = 0.45;
+const BALL_FADE_DURATION = 1.5;
 
 interface Ripple {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
@@ -421,15 +421,7 @@ export class LandingPage implements AfterViewInit, OnDestroy {
         this.bounceCount === 1 ? FIRST_BOUNCE_RESTITUTION : RESTITUTION;
       const reboundSpeed = impactSpeed * restitution;
 
-      if (this.revealTriggered) {
-        this.velocity = 0;
-        this.settled = true;
-        return;
-      }
-
-      if (this.bounceCount === MAX_BOUNCES) {
-        this.clearRipples();
-      } else {
+      if (!this.revealTriggered) {
         this.triggerRipple(impactSpeed);
       }
 
