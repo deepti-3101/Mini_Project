@@ -11,7 +11,7 @@ import {
 import type * as THREE from 'three';
 
 const INITIAL_HEIGHT = 4.2;
-const INITIAL_GRAVITY = 5.2;
+const INITIAL_GRAVITY = 2.6;
 const FIRST_BOUNCE_RESTITUTION = 0.84;
 const RESTITUTION = 0.72;
 const STOP_SPEED = 0.55;
