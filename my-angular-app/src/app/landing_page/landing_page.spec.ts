@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, vi } from 'vitest';
 
-import { LandingPage } from './landing-page';
+import { LandingPage } from './landing_page';
 
 describe('LandingPage', () => {
   let component: LandingPage;

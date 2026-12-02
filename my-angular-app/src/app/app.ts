@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { LandingPage } from './landing-page/landing-page';
+import { HomePage } from './home_page/home_page';
 
 @Component({
   selector: 'app-root',
-  imports: [LandingPage],
+  imports: [HomePage],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
