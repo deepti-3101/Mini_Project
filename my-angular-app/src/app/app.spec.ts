@@ -1,8 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { afterEach, vi } from 'vitest';
 import { App } from './app';
 
 describe('App', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   beforeEach(async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
     await TestBed.configureTestingModule({
       imports: [App],
     }).compileComponents();
@@ -19,6 +26,6 @@ describe('App', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-landing-page')).not.toBeNull();
+    expect(compiled.querySelector('app-landing-page .landing-screen .scene')).not.toBeNull();
   });
 });
