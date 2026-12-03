@@ -1,5 +1,14 @@
 <main #page class="home-screen" aria-label="Home page">
   <app-landing-page (thirdBounce)="onThirdBounce()"></app-landing-page>
+  <h1 class="greeting" [class.greeting--visible]="greetingVisible" aria-label="Hi I am Deepti">
+    <span class="greeting-hi">Hi</span>
+    <span class="greeting-iam">I am</span>
+    <span class="greeting-deepti">Deepti</span>
+    <span class="glass-heart" aria-hidden="true"></span>
+    <span class="glass-star" aria-hidden="true"></span>
+    <span class="glass-sphere glass-sphere-left" aria-hidden="true"></span>
+    <span class="glass-sphere glass-sphere-right" aria-hidden="true"></span>
+  </h1>
   <div #portraitScene class="portrait-scene" aria-hidden="true"></div>
   <p #portraitFallback class="portrait-fallback" role="status" hidden></p>
 </main>

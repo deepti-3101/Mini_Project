@@ -28,6 +28,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   @ViewChild('portraitFallback') private fallbackRef!: ElementRef<HTMLParagraphElement>;
 
   private readonly zone = inject(NgZone);
+  greetingVisible = false;
   private renderer: THREE.WebGLRenderer | undefined;
   private scene: THREE.Scene | undefined;
   private camera: THREE.PerspectiveCamera | undefined;
@@ -75,6 +76,9 @@ export class HomePage implements AfterViewInit, OnDestroy {
     if (this.portraitGroup) {
       this.startReveal();
     }
+    this.zone.run(() => {
+      this.greetingVisible = true;
+    });
   }
 
   private async initialize(): Promise<void> {
